@@ -1,0 +1,147 @@
+{% extends "myapp/base.html" %}
+
+{% block content %}
+
+<style>
+
+/* BACKGROUND */
+body{
+  background: linear-gradient(135deg,#eef2ff,#f8fafc);
+}
+
+/* TITLE */
+.page-title{
+  font-size: 28px;
+  font-weight: 700;
+  background: linear-gradient(90deg,#4f46e5,#ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* CARD */
+.glass-card{
+  border-radius: 18px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(12px);
+  border: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.glass-card:hover{
+  transform: translateY(-5px);
+}
+
+/* ALERT */
+.alert-info{
+  border-radius: 12px;
+}
+
+/* TABLE */
+.table-modern{
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.table-modern thead{
+  background: linear-gradient(45deg,#4f46e5,#ec4899);
+  color: white;
+}
+
+.table-modern tbody tr:hover{
+  background: #eef2ff;
+}
+
+/* CODE */
+code{
+  background: #f1f5ff;
+  padding: 2px 6px;
+  border-radius: 5px;
+}
+
+/* BADGE */
+.badge-modern{
+  background: #4f46e5;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 8px;
+}
+
+</style>
+
+<div class="container py-4">
+
+  <!-- HEADER -->
+  <div class="text-center mb-4">
+    <h2 class="page-title">
+      📂 CSV Knowledge Base Module
+    </h2>
+    <p class="text-muted">
+      Manage chatbot data using CSV file (No coding required)
+    </p>
+  </div>
+
+  <!-- MAIN CARD -->
+  <div class="card glass-card">
+    <div class="card-body">
+
+      <p class="text-muted">
+        This module stores courses, fees, schedules, and policies in CSV format.
+        The chatbot checks this data first, so updates can be made by editing the CSV file only.
+      </p>
+
+      <!-- FILE INFO -->
+      <div class="alert alert-info">
+        <strong>CSV File Path:</strong>
+        <code>myproject/myapp/data/company_knowledge_base.csv</code>
+      </div>
+
+      <!-- STATS -->
+      <div class="mb-3">
+        <span class="badge-modern">
+          Total Records: {{ total_rows }}
+        </span>
+      </div>
+
+      <!-- TABLE -->
+      <div class="table-responsive">
+        <table class="table table-bordered align-middle table-modern">
+
+          <thead>
+            <tr>
+              <th>Category</th>
+              <th>Topic</th>
+              <th>Keywords</th>
+              <th>Answer</th>
+            </tr>
+          </thead>
+
+          <tbody>
+
+            {% for row in kb_rows %}
+            <tr>
+              <td><span class="badge bg-primary">{{ row.category }}</span></td>
+              <td>{{ row.topic }}</td>
+              <td><code>{{ row.keywords }}</code></td>
+              <td>{{ row.answer }}</td>
+            </tr>
+            {% empty %}
+            <tr>
+              <td colspan="4" class="text-center text-muted">
+                No CSV records found.<br>
+                Add rows to <code>company_knowledge_base.csv</code>.
+              </td>
+            </tr>
+            {% endfor %}
+
+          </tbody>
+
+        </table>
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

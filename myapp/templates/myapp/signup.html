@@ -1,0 +1,119 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+
+<style>
+
+/* FULL BACKGROUND */
+.signup-bg {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e3a8a, #2563eb);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CARD */
+.signup-card {
+  width: 100%;
+  max-width: 420px;
+  border-radius: 18px;
+  background: white;
+  padding: 30px;
+  box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+  animation: fadeIn 0.6s ease;
+}
+
+/* TITLE */
+.signup-title {
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* INPUT */
+.form-control {
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.form-control:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 8px rgba(37,99,235,0.3);
+}
+
+/* BUTTON */
+.btn-modern {
+  background: #2563eb;
+  color: white;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.btn-modern:hover {
+  background: #1d4ed8;
+}
+
+/* ANIMATION */
+@keyframes fadeIn {
+  from {opacity: 0; transform: translateY(30px);}
+  to {opacity: 1; transform: translateY(0);}
+}
+
+</style>
+
+<div class="signup-bg">
+
+  <div class="signup-card">
+
+    <h3 class="signup-title">Create Account</h3>
+
+    <form method="post">
+      {% csrf_token %}
+
+      {% if form.errors %}
+        <div class="alert alert-danger text-center">
+          Please fix the highlighted errors.
+        </div>
+      {% endif %}
+
+      <div class="mb-3">
+        <label class="form-label">Username</label>
+        {{ form.username }}
+        {% if form.username.errors %}
+          <div class="text-danger small">{{ form.username.errors|striptags }}</div>
+        {% endif %}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        {{ form.password1 }}
+        {% if form.password1.errors %}
+          <div class="text-danger small">{{ form.password1.errors|striptags }}</div>
+        {% endif %}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label">Confirm Password</label>
+        {{ form.password2 }}
+        {% if form.password2.errors %}
+          <div class="text-danger small">{{ form.password2.errors|striptags }}</div>
+        {% endif %}
+      </div>
+
+      <button type="submit" class="btn btn-modern w-100">
+        Create Account
+      </button>
+
+    </form>
+
+    <div class="text-center mt-3 small">
+      Already have an account? 
+      <a href="{% url 'login' %}">Login</a>
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

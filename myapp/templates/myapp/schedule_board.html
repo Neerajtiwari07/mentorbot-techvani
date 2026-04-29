@@ -1,0 +1,209 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+
+<!-- Chart.js -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<style>
+
+/* BACKGROUND */
+body {
+  background: #f4f7fb;
+}
+
+/* HEADER */
+.page-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+/* CARD */
+.card-modern {
+  border-radius: 18px;
+  border: none;
+  background: white;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.card-modern:hover {
+  transform: translateY(-5px);
+}
+
+/* ITEM */
+.schedule-item {
+  border-radius: 12px;
+  padding: 15px;
+  background: #f9fafb;
+  transition: 0.3s;
+}
+
+.schedule-item:hover {
+  background: #eef2ff;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .page-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+}
+
+</style>
+
+<div class="container py-5">
+
+  <!-- HEADER -->
+  <div class="page-header mb-4">
+
+    <div>
+      <h2>📅 School Schedule Board</h2>
+      <p class="text-muted mb-0">
+        Admin ke scheduled classes, notices aur updates yahan live dikhte rahenge.
+      </p>
+    </div>
+
+    <!-- 🔔 NOTIFICATION -->
+    <div class="position-relative">
+      <i class="bi bi-bell fs-4"></i>
+
+      {% if upcoming_schedules %}
+      <span class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger">
+        {{ upcoming_schedules|length }}
+      </span>
+      {% endif %}
+    </div>
+
+  </div>
+
+  <div class="row g-4">
+
+    <!-- LEFT -->
+    <div class="col-lg-7">
+      <div class="card card-modern">
+
+        <div class="card-header bg-primary text-white">
+          Upcoming Schedule
+        </div>
+
+        <div class="card-body">
+
+          {% for item in upcoming_schedules %}
+          <div class="schedule-item mb-3">
+
+            <div class="d-flex justify-content-between">
+              <div>
+                <div class="fw-semibold">{{ item.title }}</div>
+                <div class="small text-muted">
+                  {{ item.get_campaign_type_display }} |
+                  {{ item.get_delivery_mode_display }}
+                </div>
+              </div>
+
+              <span class="badge bg-dark">
+                {{ item.scheduled_for|date:"d M Y h:i A" }}
+              </span>
+            </div>
+
+            <p class="small text-muted mt-2 mb-0">
+              {{ item.message }}
+            </p>
+
+          </div>
+          {% empty %}
+            <p class="text-muted">No upcoming schedule</p>
+          {% endfor %}
+
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col-lg-5">
+
+      <!-- HOW WORKS -->
+      <div class="card card-modern mb-4">
+        <div class="card-header bg-light">
+          ⚙️ How Delivery Works
+        </div>
+
+        <div class="card-body">
+          <div class="mb-3">
+            <b>On-page visibility</b>
+            <div class="small text-muted">Students ko schedule yahan dikhega</div>
+          </div>
+
+          <div class="mb-3">
+            <b>Notification</b>
+            <div class="small text-muted">Email + SMS send hoga</div>
+          </div>
+
+          <div>
+            <b>Admin Control</b>
+            <div class="small text-muted">Mode select kar sakta hai</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RECENT -->
+      <div class="card card-modern mb-4">
+        <div class="card-header bg-secondary text-white">
+          Recently Scheduled
+        </div>
+
+        <div class="card-body">
+
+          {% for item in recent_schedules %}
+          <div class="border-bottom pb-3 mb-3">
+            <div class="fw-semibold">{{ item.title }}</div>
+            <div class="small text-muted">
+              {{ item.scheduled_for|date:"d M Y h:i A" }}
+            </div>
+          </div>
+          {% empty %}
+            <p>No recent data</p>
+          {% endfor %}
+
+        </div>
+      </div>
+
+      <!-- 📊 CHART -->
+      <div class="card card-modern">
+        <div class="card-header bg-info text-white">
+          📊 Schedule Analytics
+        </div>
+
+        <div class="card-body">
+          <canvas id="scheduleChart"></canvas>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+<!-- 📊 CHART SCRIPT -->
+<script>
+const ctx = document.getElementById('scheduleChart');
+
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ['Email', 'SMS', 'Both'],
+    datasets: [{
+      label: 'Schedules',
+      data: [10, 5, 8],
+      borderWidth: 1
+    }]
+  }
+});
+</script>
+
+{% endblock %}

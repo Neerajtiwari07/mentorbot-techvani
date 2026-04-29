@@ -1,0 +1,288 @@
+{% extends 'myapp/base.html' %}
+{% block content %}
+
+<style>
+
+/* BACKGROUND */
+body {
+  background: linear-gradient(120deg, #f6f9fc, #eef2ff);
+}
+
+/* HERO */
+.hero {
+  background: linear-gradient(270deg, #ff6a00, #ee0979, #6a11cb, #2575fc);
+  background-size: 800% 800%;
+  color: white;
+  padding: 100px 20px;
+  border-radius: 20px;
+  text-align: center;
+  animation: gradientMove 10s ease infinite;
+}
+
+@keyframes gradientMove {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+/* BUTTON */
+.btn-modern {
+  background: #2563eb;
+  color: white;
+  border-radius: 8px;
+}
+
+.btn-modern:hover {
+  background: #1d4ed8;
+}
+
+/* CARD */
+.card-modern {
+  border-radius: 15px;
+  background: white;
+  transition: 0.3s;
+}
+
+.card-modern:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.facility-card {
+  background: white;
+  border-radius: 18px;
+  padding: 25px 20px;
+  text-align: center;
+  height: 100%;
+  transition: 0.4s;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.05);
+  position: relative;
+  overflow: hidden;
+}
+
+.facility-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.12);
+}
+
+/* ICON */
+.facility-card .icon {
+  font-size: 32px;
+  margin-bottom: 10px;
+}
+
+/* TITLE */
+.facility-card h6 {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+/* TEXT */
+.facility-card p {
+  font-size: 14px;
+  color: #666;
+}
+
+/* ACHIEVEMENT */
+.achievement-card {
+  background: white;
+  border-radius: 15px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.achievement-card:hover {
+  transform: translateY(-8px);
+}
+
+.achievement-card h2 {
+  color: #2563eb;
+  font-weight: bold;
+}
+
+/* MODAL */
+.modal-content {
+  border-radius: 20px;
+  box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+}
+
+/* FORM */
+.form-control, .form-select {
+  border-radius: 10px;
+}
+
+/* BIG CARD */
+.big-card {
+  border-radius: 15px;
+  padding: 40px;
+  background: white;
+}
+
+</style>
+
+<div class="container py-5">
+
+<!-- HERO -->
+<div class="hero mb-5">
+  <h1 class="fw-bold">Shree Balaji Infotech</h1>
+  <p class="lead">Transforming Education into Real Success</p>
+
+  <!-- JOIN BUTTON -->
+  <button class="btn btn-modern mt-3 px-4 py-2"
+          data-bs-toggle="modal"
+          data-bs-target="#registerModal">
+    Join Now
+  </button>
+</div>
+
+<!-- FACILITIES -->
+<div class="mb-5">
+  <h2 class="text-center fw-bold mb-5">Our Facilities</h2>
+
+  <div class="row g-4">
+
+    <!-- CARD -->
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <div class="facility-card">
+        <div class="icon">🎓</div>
+        <h6>Expert Guidance</h6>
+        <p>Students receive proper direction at every step.</p>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <div class="facility-card">
+        <div class="icon">📘</div>
+        <h6>Simple Learning</h6>
+        <p>Concepts are explained in easy and clear language.</p>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <div class="facility-card">
+        <div class="icon">🧪</div>
+        <h6>Practical Training</h6>
+        <p>Focus on real understanding and hands-on learning.</p>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <div class="facility-card">
+        <div class="icon">🤝</div>
+        <h6>Regular Support</h6>
+        <p>Help is available whenever students need it.</p>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <div class="facility-card">
+        <div class="icon">⏳</div>
+        <h6>Flexible Learning</h6>
+        <p>Students can learn at their comfortable pace.</p>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <div class="facility-card">
+        <div class="icon">🌟</div>
+        <h6>Friendly Environment</h6>
+        <p>Positive and motivating learning atmosphere.</p>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <div class="facility-card">
+        <div class="icon">📈</div>
+        <h6>Career Support</h6>
+        <p>Guidance for building a successful career path.</p>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <div class="facility-card">
+        <div class="icon">✍️</div>
+        <h6>Regular Practice</h6>
+        <p>Continuous practice to improve understanding.</p>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <div class="facility-card">
+        <div class="icon">📊</div>
+        <h6>Clear Concepts</h6>
+        <p>Strong focus on basics and core concepts.</p>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <div class="facility-card">
+        <div class="icon">🚀</div>
+        <h6>Growth Focus</h6>
+        <p>Complete focus on student improvement.</p>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <div class="facility-card">
+        <div class="icon">⚡</div>
+        <h6>Quick Response System</h6>
+        <p>Users receive fast and accurate responses without waiting time.</p>
+      </div>
+    </div>
+
+    <div class="col-lg-3 col-md-4 col-sm-6">
+      <div class="facility-card">
+        <div class="icon">🔁</div>
+        <h6>Consistent Information Delivery</h6>
+        <p>All users receive the same clear and reliable information every time.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+  
+
+<!-- ACHIEVEMENTS -->
+<div class="mb-5 text-center">
+  <h2 class="fw-bold mb-4">Our Achievements</h2>
+
+  <div class="row g-4">
+    <div class="col-md-3"><div class="achievement-card"><h2>1800+</h2><p>Students</p></div></div>
+    <div class="col-md-3"><div class="achievement-card"><h2>95%</h2><p>Success</p></div></div>
+    <div class="col-md-3"><div class="achievement-card"><h2>50+</h2><p>Courses</p></div></div>
+    <div class="col-md-3"><div class="achievement-card"><h2>10+</h2><p>Years</p></div></div>
+  </div>
+</div>
+
+<!-- MODAL FORM -->
+<div class="modal fade" id="registerModal">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content p-4">
+
+      <h4 class="fw-bold text-center mb-3">Course Registration</h4>
+
+      <form method="post">
+        {% csrf_token %}
+
+        <div class="row g-3">
+          <div class="col-md-6">{{ registration_form.name }}</div>
+          <div class="col-md-6">{{ registration_form.email }}</div>
+          <div class="col-md-6">{{ registration_form.phone_number }}</div>
+          <div class="col-12">{{ registration_form.course }}</div>
+          <div class="col-md-6">{{ registration_form.fee_total }}</div>
+          <div class="col-md-6">{{ registration_form.fees_paid }}</div>
+        </div>
+
+        <div class="text-center mt-4">
+          <button class="btn btn-modern px-5 py-2">Register Now</button>
+        </div>
+      </form>
+
+    </div>
+  </div>
+</div>
+
+</div>
+
+{% endblock %}

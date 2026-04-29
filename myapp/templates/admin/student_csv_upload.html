@@ -1,0 +1,12 @@
+{% extends "admin/base_site.html" %}
+
+{% block content %}
+<h1>Upload Students CSV</h1>
+<p>Columns: Name, Email, CourseCode, Status, FeeTotal, FeesPaid, NotificationsEnabled</p>
+<form method="post" enctype="multipart/form-data">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <input type="submit" value="Upload" class="default">
+</form>
+<p style="margin-top: 16px;"><a href="../">Back to Students</a></p>
+{% endblock %}

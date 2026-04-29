@@ -1,0 +1,232 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+
+<style>
+
+/* BACKGROUND */
+body {
+  background: linear-gradient(135deg, #eef2ff, #f8fafc);
+}
+
+/* HEADER */
+.page-title {
+  margin-bottom: 25px;
+}
+
+.page-title h2 {
+  font-weight: 700;
+}
+
+/* CARD */
+.card-modern {
+  border-radius: 18px;
+  border: none;
+  background: rgba(255,255,255,0.95);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.card-modern:hover {
+  transform: translateY(-5px);
+}
+
+/* INPUT */
+.form-control, .form-select {
+  border-radius: 10px;
+}
+
+.form-control:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 8px rgba(37,99,235,0.2);
+}
+
+/* BUTTON */
+.btn-modern {
+  background: linear-gradient(45deg, #2563eb, #4f46e5);
+  color: white;
+  border-radius: 10px;
+}
+
+/* STAT BOX */
+.stat-box {
+  border-radius: 12px;
+  padding: 15px;
+  background: #f1f5f9;
+}
+
+</style>
+
+<div class="container py-5">
+
+  <!-- HEADER -->
+  <div class="page-title">
+    <h2>📧 Email Notification & Scheduler</h2>
+    <p class="text-muted">Schedule updates, offers, and notices for users</p>
+  </div>
+
+  <!-- SMTP STATUS -->
+  <div class="alert {% if email_status.configured %}alert-success{% else %}alert-warning{% endif %}">
+    <b>SMTP Status:</b> {{ email_status.backend }} | {{ email_status.host }}
+  </div>
+
+  <div class="row g-4">
+
+    <!-- LEFT -->
+    <div class="col-lg-6">
+
+      <!-- CREATE -->
+      <div class="card card-modern mb-4">
+        <div class="card-header bg-primary text-white">Create Campaign</div>
+
+        <div class="card-body">
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="create_campaign">
+
+            <div class="mb-3">
+              <label>Title</label>
+              {{ campaign_form.title }}
+            </div>
+
+            <div class="mb-3">
+              <label>Campaign Type</label>
+              {{ campaign_form.campaign_type }}
+            </div>
+
+            <div class="mb-3">
+              <label>Delivery Mode</label>
+              {{ campaign_form.delivery_mode }}
+            </div>
+
+            <div class="mb-3">
+              <label>Schedule Time</label>
+              {{ campaign_form.scheduled_for }}
+            </div>
+
+            <div class="mb-3">
+              <label>Message</label>
+              {{ campaign_form.message }}
+            </div>
+
+            <button class="btn btn-modern w-100">Schedule Campaign</button>
+
+          </form>
+        </div>
+      </div>
+
+      <!-- RUN -->
+      <div class="card card-modern mb-4">
+        <div class="card-header bg-dark text-white">Run Scheduler</div>
+
+        <div class="card-body text-center">
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="run_scheduler_now">
+            <button class="btn btn-success">Run Now</button>
+          </form>
+        </div>
+      </div>
+
+      <!-- QUICK SEND -->
+      <div class="card card-modern">
+        <div class="card-header bg-warning">Quick Send</div>
+
+        <div class="card-body">
+          <form method="post">
+            {% csrf_token %}
+            <input type="hidden" name="action" value="quick_send_now">
+
+            <input type="text" class="form-control mb-2" name="quick_subject" placeholder="Subject">
+            <textarea class="form-control mb-2" name="quick_message" rows="3"></textarea>
+
+            <button class="btn btn-warning w-100">Send Now</button>
+          </form>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT -->
+    <div class="col-lg-6">
+
+      <!-- UPCOMING -->
+      <div class="card card-modern mb-4">
+        <div class="card-header bg-info text-white">Upcoming</div>
+
+        <div class="card-body">
+          {% for c in upcoming_campaigns %}
+            <div class="border rounded p-2 mb-2">
+              <b>{{ c.title }}</b><br>
+              <small>{{ c.delivery_mode }} | {{ c.scheduled_for }}</small>
+            </div>
+          {% empty %}
+            <p>No campaigns</p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="card card-modern mb-4">
+        <div class="card-header">Delivery Stats</div>
+
+        <div class="card-body">
+          <div class="row text-center">
+
+            <div class="col-3">
+              <div class="stat-box">
+                <small>Total</small>
+                <h5>{{ logs_total }}</h5>
+              </div>
+            </div>
+
+            <div class="col-3">
+              <div class="stat-box">
+                <small>Sent</small>
+                <h5 class="text-success">{{ logs_sent }}</h5>
+              </div>
+            </div>
+
+            <div class="col-3">
+              <div class="stat-box">
+                <small>Failed</small>
+                <h5 class="text-danger">{{ logs_failed }}</h5>
+              </div>
+            </div>
+
+            <div class="col-3">
+              <div class="stat-box">
+                <small>Success</small>
+                <h5>{{ success_rate }}%</h5>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <!-- LOGS -->
+      <div class="card card-modern">
+        <div class="card-header bg-secondary text-white">Logs</div>
+
+        <div class="card-body" style="max-height:300px;overflow:auto;">
+
+          {% for log in recent_logs %}
+            <div class="border-bottom mb-2 pb-2">
+              <b>{{ log.recipient_email|default:log.recipient_phone }}</b><br>
+              <small>{{ log.status }} | {{ log.sent_at }}</small>
+            </div>
+          {% empty %}
+            <p>No logs</p>
+          {% endfor %}
+
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+{% endblock %}

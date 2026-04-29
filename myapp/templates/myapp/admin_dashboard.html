@@ -1,0 +1,206 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+
+<style>
+
+/* BACKGROUND */
+body{
+  background: linear-gradient(135deg,#eef2ff,#f8fafc);
+}
+
+/* TITLE */
+.page-title{
+  font-size: 28px;
+  font-weight: 700;
+}
+
+/* CARD */
+.glass-card{
+  border-radius: 18px;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(12px);
+  border: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.glass-card:hover{
+  transform: translateY(-6px);
+}
+
+/* STAT */
+.stat-box{
+  padding: 18px;
+  border-radius: 14px;
+  background: linear-gradient(135deg,#ffffff,#eef2ff);
+  text-align: center;
+}
+
+/* BUTTON */
+.btn-modern{
+  border-radius: 10px;
+}
+
+/* LIST ITEM */
+.list-item{
+  padding: 10px;
+  border-radius: 10px;
+  transition: 0.3s;
+}
+
+.list-item:hover{
+  background: #eef2ff;
+}
+
+</style>
+
+<div class="container py-4">
+
+  <!-- HEADER -->
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="page-title">📊 Admin Dashboard</h2>
+      <p class="text-muted mb-0">Secure monitoring and management console</p>
+    </div>
+
+    <a href="/admin/" class="btn btn-dark">
+      ⚙️ Django Admin
+    </a>
+  </div>
+
+  <!-- STATS -->
+  <div class="row g-3 mb-4 text-center">
+
+    <div class="col-md-6 col-lg-2">
+      <div class="stat-box">
+        <div class="text-muted">Users</div>
+        <h3 class="fw-bold text-primary">{{ summary.total_students }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-2">
+      <div class="stat-box">
+        <div class="text-muted">Courses</div>
+        <h3 class="fw-bold text-success">{{ summary.total_courses }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-2">
+      <div class="stat-box">
+        <div class="text-muted">Feedback</div>
+        <h3 class="fw-bold text-warning">{{ summary.total_feedback }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+      <div class="stat-box">
+        <div class="text-muted">Announcements</div>
+        <h3 class="fw-bold">{{ summary.total_announcements }}</h3>
+      </div>
+    </div>
+
+    <div class="col-md-6 col-lg-3">
+      <div class="stat-box">
+        <div class="text-muted">Email Campaigns</div>
+        <h3 class="fw-bold">{{ summary.total_email_campaigns }}</h3>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CONTENT -->
+  <div class="row g-4">
+
+    <!-- USERS -->
+    <div class="col-lg-4">
+      <div class="card glass-card h-100">
+        <div class="card-header bg-white fw-bold">👤 Recent Users</div>
+        <div class="card-body">
+
+          {% for s in recent_students %}
+            <div class="list-item mb-2">
+              <div class="fw-semibold">{{ s.name }}</div>
+              <small class="text-muted">{{ s.email }} | {{ s.status }}</small>
+            </div>
+          {% empty %}
+            <p class="text-muted">No users found</p>
+          {% endfor %}
+
+        </div>
+      </div>
+    </div>
+
+    <!-- FEEDBACK -->
+    <div class="col-lg-4">
+      <div class="card glass-card h-100">
+        <div class="card-header bg-white fw-bold">💬 Recent Feedback</div>
+        <div class="card-body">
+
+          {% for f in recent_feedback %}
+            <div class="list-item mb-2">
+              <div class="fw-semibold">
+                {{ f.student_name }}
+                <span class="badge bg-info">{{ f.sentiment }}</span>
+              </div>
+              <small class="text-muted">{{ f.subject }}</small>
+            </div>
+          {% empty %}
+            <p class="text-muted">No feedback found</p>
+          {% endfor %}
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ANNOUNCEMENTS -->
+    <div class="col-lg-4">
+      <div class="card glass-card h-100">
+        <div class="card-header bg-white fw-bold">📢 Announcements</div>
+        <div class="card-body">
+
+          {% for a in recent_announcements %}
+            <div class="list-item mb-2">
+              <div class="fw-semibold">
+                {{ a.message_english|truncatechars:70 }}
+              </div>
+              <small class="text-muted">{{ a.created_at }}</small>
+            </div>
+          {% empty %}
+            <p class="text-muted">No announcements found</p>
+          {% endfor %}
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ACTION BUTTONS -->
+  <div class="mt-4 text-center">
+
+    <a class="btn btn-outline-primary btn-modern me-2" href="/admin/myapp/student/">
+      Manage Users
+    </a>
+
+    <a class="btn btn-outline-primary btn-modern me-2" href="/admin/myapp/course/">
+      Manage Courses
+    </a>
+
+    <a class="btn btn-outline-primary btn-modern me-2" href="/admin/myapp/feedback/">
+      Manage Feedback
+    </a>
+
+    <a class="btn btn-outline-primary btn-modern me-2" href="/admin/myapp/announcement/">
+      Manage Announcements
+    </a>
+
+    <a class="btn btn-dark btn-modern" href="{% url 'schedule_board' %}">
+      Open Schedule Board
+    </a>
+
+  </div>
+
+</div>
+
+{% endblock %}

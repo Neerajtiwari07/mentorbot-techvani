@@ -1,0 +1,186 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+
+<style>
+
+/* 🌌 BACKGROUND */
+body{
+  background: linear-gradient(135deg,#eef2ff,#f8fafc);
+}
+
+/* 🎯 TITLE */
+.page-title{
+  font-size: 30px;
+  font-weight: 800;
+  background: linear-gradient(90deg,#4f46e5,#ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 💎 CARD */
+.glass-card{
+  border-radius: 18px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(12px);
+  border: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.glass-card:hover{
+  transform: translateY(-6px);
+}
+
+/* 📊 STAT */
+.stat-box{
+  padding: 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg,#ffffff,#eef2ff);
+  text-align: center;
+}
+
+/* BUTTON */
+.btn-modern{
+  background: linear-gradient(45deg,#4f46e5,#ec4899);
+  color: white;
+  border-radius: 10px;
+  border: none;
+}
+
+/* FEEDBACK CARD */
+.feedback-card{
+  border-radius: 15px;
+  transition: 0.3s;
+}
+
+.feedback-card:hover{
+  transform: scale(1.02);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+/* BADGE */
+.badge-positive{background:#22c55e;}
+.badge-negative{background:#ef4444;}
+.badge-neutral{background:#facc15;color:black;}
+
+</style>
+
+<div class="container py-4">
+
+  <!-- HEADER -->
+  <div class="text-center mb-4">
+    <h2 class="page-title">📊 Sentiment Analytics Dashboard</h2>
+    <p class="text-muted">AI-powered insights from user feedback</p>
+  </div>
+
+  <!-- STATS -->
+  <div class="row g-3 mb-4 text-center">
+
+    <div class="col-md-3">
+      <div class="stat-box">
+        <div>Total Feedback</div>
+        <h2 class="fw-bold text-primary">{{ total_feedback }}</h2>
+      </div>
+    </div>
+
+    <div class="col-md-3">
+      <div class="stat-box">
+        <div>Avg Rating</div>
+        <h2 class="fw-bold text-success">{{ avg_rating }}/5</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SENTIMENT -->
+  <div class="card glass-card mb-4">
+    <div class="card-body text-center">
+
+      <div class="row">
+        <div class="col-md-4">
+          <h5 class="text-success">Positive</h5>
+          <h3>{{ sentiment_counts.positive }}</h3>
+        </div>
+
+        <div class="col-md-4">
+          <h5 class="text-danger">Negative</h5>
+          <h3>{{ sentiment_counts.negative }}</h3>
+        </div>
+
+        <div class="col-md-4">
+          <h5 class="text-warning">Neutral</h5>
+          <h3>{{ sentiment_counts.neutral }}</h3>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- CHART -->
+  <div class="card glass-card mb-4">
+    <div class="card-body">
+      <canvas id="sentimentTrendChart"></canvas>
+    </div>
+  </div>
+
+  <!-- FEEDBACK -->
+  <div class="row">
+    {% for f in feedback_page %}
+    <div class="col-md-6 mb-4">
+      <div class="card feedback-card">
+
+        <div class="card-body">
+
+          <h5>{{ f.student_name }}</h5>
+          <small class="text-muted">{{ f.subject }}</small>
+
+          <p class="mt-2">{{ f.feedback_text }}</p>
+
+          <span class="badge 
+            {% if f.sentiment == 'Positive' %}badge-positive
+            {% elif f.sentiment == 'Negative' %}badge-negative
+            {% else %}badge-neutral{% endif %}">
+            {{ f.sentiment }}
+          </span>
+
+        </div>
+
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+</div>
+
+<!-- CHART -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('sentimentTrendChart');
+
+new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: {{ trend_labels_json|safe }},
+    datasets: [
+      {
+        label: 'Positive',
+        data: {{ trend_positive_json|safe }},
+        borderColor: '#22c55e'
+      },
+      {
+        label: 'Negative',
+        data: {{ trend_negative_json|safe }},
+        borderColor: '#ef4444'
+      },
+      {
+        label: 'Neutral',
+        data: {{ trend_neutral_json|safe }},
+        borderColor: '#facc15'
+      }
+    ]
+  }
+});
+</script>
+
+{% endblock %}

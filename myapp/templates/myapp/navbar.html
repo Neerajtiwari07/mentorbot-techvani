@@ -1,0 +1,121 @@
+<nav class="navbar navbar-expand-lg navbar-dark fixed-top shadow-sm custom-navbar">
+  <div class="container-fluid px-3 px-lg-4">
+
+    <!-- LOGO -->
+    <a class="navbar-brand fw-bold d-flex align-items-center me-2" href="{% url 'home' %}">
+      <span class="brand-text">TechVani</span>
+    </a>
+
+    <!-- TOGGLE -->
+    <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <!-- MENU -->
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
+
+        <li class="nav-item">
+          <a class="nav-link nav-link-custom" href="{% url 'home' %}">Home</a>
+        </li>
+
+        <li class="nav-item">
+          <a class="nav-link nav-link-custom" href="{% url 'about' %}">About</a>
+        </li>
+
+        {% if request.user.is_authenticated %}
+        <li class="nav-item">
+          <a class="nav-link nav-link-custom" href="{% url 'schedule_board' %}">Schedule</a>
+        </li>
+        {% endif %}
+
+        {% if request.user.is_authenticated %}
+        <li class="nav-item dropdown">
+          <a class="nav-link dropdown-toggle nav-link-custom" href="#" data-bs-toggle="dropdown">
+            Features
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end shadow border-0">
+            <li><a class="dropdown-item" href="{% url 'feedback' %}">Sentiment Analysis</a></li>
+            <li><a class="dropdown-item" href="{% url 'module_6_course_recommendation' %}">Course Recommendation</a></li>
+            <li><a class="dropdown-item" href="{% url 'module_4_data_visualization' %}">Feedback Data Visualization</a></li>
+            {% if request.user.is_staff %}
+            <li><a class="dropdown-item" href="{% url 'module_5_email_scheduler' %}">Email Campaign Scheduler</a></li>
+            {% endif %}
+          </ul>
+        </li>
+        {% endif %}
+
+        {% if request.user.is_authenticated and request.user.is_staff %}
+        <li class="nav-item">
+          <a class="nav-link nav-link-custom" href="{% url 'admin_dashboard' %}">Admin Dashboard</a>
+        </li>
+        {% endif %}
+
+        <!-- ADMIN -->
+        <li class="nav-item mt-2 mt-lg-0 ms-lg-2">
+          <a class="btn btn-warning btn-sm" href="/admin/" target="_blank">
+            <i class="bi bi-gear-fill"></i> Admin
+          </a>
+        </li>
+
+        <!-- 🔥 CHATBOT BUTTON -->
+        <li class="nav-item mt-2 mt-lg-0 ms-lg-2">
+          <a href="{% url 'chat_dashboard' %}" 
+             class="btn btn-info btn-sm px-3 fw-semibold text-white"
+             style="border-radius: 50px;">
+            💬 ChatBot
+          </a>
+        </li>
+
+        {% if request.user.is_authenticated %}
+        <li class="nav-item mt-2 mt-lg-0 ms-lg-2">
+          <a href="{% url 'logout' %}" class="btn btn-outline-light btn-sm px-3">Logout</a>
+        </li>
+        {% else %}
+        <li class="nav-item mt-2 mt-lg-0 ms-lg-2">
+          <a href="{% url 'login' %}" class="btn btn-outline-light btn-sm px-3">Login</a>
+        </li>
+        <li class="nav-item mt-2 mt-lg-0 ms-lg-2">
+          <a href="{% url 'signup' %}" class="btn btn-light btn-sm px-3">Signup</a>
+        </li>
+        {% endif %}
+
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<style>
+
+/* NAVBAR */
+.custom-navbar {
+  backdrop-filter: blur(12px);
+  background: rgba(0,0,0,0.55);
+}
+
+/* LOGO */
+.brand-text {
+  background: linear-gradient(90deg, #00e5ff, #007bff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* LINKS */
+.nav-link-custom {
+  font-weight: 500;
+  font-size: 0.95rem;
+  color: #e3f4ff !important;
+  transition: 0.3s;
+}
+
+.nav-link-custom:hover {
+  color: #00e5ff !important;
+  transform: translateY(-1px);
+}
+
+/* BODY FIX */
+body {
+  padding-top: 85px;
+}
+
+</style>

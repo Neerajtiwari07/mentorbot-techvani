@@ -1,0 +1,259 @@
+{% extends 'myapp/base.html' %}
+{% block content %}
+
+<style>
+
+/* BACKGROUND */
+body {
+  background: linear-gradient(135deg, #f1f5ff, #eef2ff);
+}
+
+/* HEADER */
+.page-title {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.page-title h2 {
+  font-weight: 700;
+  color: #2563eb;
+}
+
+/* CARD */
+.card-modern {
+  border-radius: 18px;
+  border: none;
+  background: rgba(255,255,255,0.9);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.card-modern:hover {
+  transform: translateY(-5px);
+}
+
+/* INPUT */
+.form-control {
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.form-control:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 8px rgba(37,99,235,0.2);
+}
+
+/* BUTTON */
+.btn-modern {
+  background: linear-gradient(45deg, #2563eb, #4f46e5);
+  color: white;
+  border-radius: 10px;
+  padding: 8px 20px;
+}
+
+.btn-modern:hover {
+  transform: scale(1.05);
+}
+
+/* RESULT CARD */
+.result-card {
+  border-radius: 15px;
+  padding: 15px;
+  background: #f9fafb;
+  transition: 0.3s;
+}
+
+.result-card:hover {
+  background: #eef2ff;
+}
+
+/* BADGE */
+.score-badge {
+  background: #22c55e;
+}
+
+/* TABLE */
+.table {
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .page-title h2 {
+    font-size: 22px;
+  }
+}
+
+</style>
+
+<div class="container py-5">
+
+  <!-- TITLE -->
+  <div class="page-title">
+    <h2>🎯 Course Recommendation System</h2>
+    <p class="text-muted">
+      Personalized course suggestions based on interests, feedback, and query history.
+    </p>
+  </div>
+
+  {% if messages %}
+    {% for message in messages %}
+      <div class="alert alert-danger">{{ message }}</div>
+    {% endfor %}
+  {% endif %}
+
+  <div class="row g-4">
+
+    <!-- LEFT FORM -->
+    <div class="col-lg-5">
+      <div class="card card-modern">
+
+        <div class="card-header bg-primary text-white">
+          Input Profile
+        </div>
+
+        <div class="card-body">
+
+          <form method="post">
+            {% csrf_token %}
+
+            <div class="mb-3">
+              <label>Name</label>
+              <input type="text" name="name" class="form-control" value="{{ form_data.name }}">
+            </div>
+
+            <div class="mb-3">
+              <label>Email</label>
+              <input type="email" name="email" class="form-control" value="{{ form_data.email }}">
+            </div>
+
+            <div class="mb-3">
+              <label>Interests</label>
+              <textarea name="interests" class="form-control" rows="3">{{ form_data.interests }}</textarea>
+            </div>
+
+            <div class="mb-3">
+              <label>Query History</label>
+              <textarea name="query_history" class="form-control" rows="3">{{ form_data.query_history }}</textarea>
+            </div>
+
+            <button class="btn btn-modern w-100">
+              Get Recommendations
+            </button>
+
+          </form>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT RESULT -->
+    <div class="col-lg-7">
+      <div class="card card-modern h-100">
+
+        <div class="card-header bg-dark text-white d-flex justify-content-between">
+          <span>Recommended Courses</span>
+        </div>
+
+        <div class="card-body">
+
+          {% if recommendation_result %}
+
+            <div class="alert alert-info py-2">
+              Tokens analyzed: <strong>{{ recommendation_result.user_tokens_count }}</strong>
+            </div>
+
+            {% for rec in recommendation_result.recommendations %}
+              <div class="result-card mb-3">
+
+                <div class="d-flex justify-content-between">
+                  <h5>{{ rec.name }}</h5>
+                  <span class="badge score-badge">{{ rec.score }}%</span>
+                </div>
+
+                <div class="small text-muted">Code: {{ rec.code }}</div>
+
+                <div class="row mt-2">
+                  <div class="col-6 small">
+                    Content: <b>{{ rec.content_score }}%</b>
+                  </div>
+                  <div class="col-6 small">
+                    Collaborative: <b>{{ rec.collab_score }}%</b>
+                  </div>
+                </div>
+
+                <ul class="small mt-2">
+                  {% for reason in rec.reasons %}
+                    <li>{{ reason }}</li>
+                  {% endfor %}
+                </ul>
+
+                <a class="btn btn-sm btn-outline-primary mt-2"
+                   href="{% url 'home' %}?course={{ rec.code }}">
+                  Use in Registration
+                </a>
+
+              </div>
+            {% endfor %}
+
+          {% else %}
+            <p class="text-muted">
+              Fill form to get recommendations
+            </p>
+          {% endif %}
+
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- HISTORY -->
+  <div class="mt-5">
+    <div class="card card-modern">
+
+      <div class="card-header bg-secondary text-white">
+        Recent Recommendation History
+      </div>
+
+      <div class="card-body">
+
+        {% if recommendation_history %}
+          <div class="table-responsive">
+            <table class="table table-hover">
+
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>User</th>
+                  <th>Email</th>
+                  <th>Top Courses</th>
+                </tr>
+              </thead>
+
+              <tbody>
+                {% for item in recommendation_history %}
+                <tr>
+                  <td>{{ item.generated_at }}</td>
+                  <td>{{ item.user }}</td>
+                  <td>{{ item.email|default:"-" }}</td>
+                  <td>{{ item.top_courses|join:", " }}</td>
+                </tr>
+                {% endfor %}
+              </tbody>
+
+            </table>
+          </div>
+        {% else %}
+          <p class="text-muted">No history yet</p>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

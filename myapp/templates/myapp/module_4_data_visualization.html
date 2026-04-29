@@ -1,0 +1,190 @@
+{% extends 'myapp/base.html' %}
+
+{% block content %}
+
+<style>
+
+/* 🌌 BACKGROUND */
+body{
+  background: linear-gradient(135deg,#eef2ff,#f8fafc);
+}
+
+/* 🎯 TITLE */
+.page-title{
+  font-size: 30px;
+  font-weight: 800;
+  background: linear-gradient(90deg,#4f46e5,#ec4899);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* 💎 GLASS CARD */
+.glass-card{
+  border-radius: 18px;
+  background: rgba(255,255,255,0.85);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(255,255,255,0.3);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: 0.3s;
+}
+
+.glass-card:hover{
+  transform: translateY(-6px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+/* HEADER */
+.card-header{
+  border-radius: 18px 18px 0 0 !important;
+  font-weight: 600;
+}
+
+/* 📊 STAT BOX */
+.stat-box{
+  padding: 20px;
+  border-radius: 16px;
+  background: linear-gradient(135deg,#ffffff,#eef2ff);
+  text-align: center;
+  transition: 0.3s;
+}
+
+.stat-box:hover{
+  transform: scale(1.05);
+}
+
+/* 🚀 BUTTON */
+.btn-modern{
+  background: linear-gradient(45deg,#4f46e5,#ec4899);
+  color: white;
+  border-radius: 10px;
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-modern:hover{
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(79,70,229,0.4);
+}
+
+/* FILTER INPUT */
+.form-control{
+  border-radius: 10px;
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .page-title{
+    font-size: 22px;
+  }
+}
+
+</style>
+
+<div class="container py-4">
+
+  <!-- HEADER -->
+  <div class="text-center mb-4">
+    <h2 class="page-title">
+      📊 Real-Time Sentiment Dashboard
+    </h2>
+    <p class="text-muted">Live insights powered by user feedback analytics</p>
+  </div>
+
+  <!-- FILTER -->
+  <div class="card glass-card mb-4">
+    <div class="card-body">
+      <form method="get" class="row g-3 align-items-end">
+
+        <div class="col-md-4">
+          <label class="form-label">Start Date</label>
+          <input type="date" name="start_date" class="form-control" value="{{ start_date }}">
+        </div>
+
+        <div class="col-md-4">
+          <label class="form-label">End Date</label>
+          <input type="date" name="end_date" class="form-control" value="{{ end_date }}">
+        </div>
+
+        <div class="col-md-4">
+          <button type="submit" class="btn btn-modern me-2">
+            Apply Filter
+          </button>
+          <a href="{% url 'module_4_data_visualization' %}" class="btn btn-outline-secondary">
+            Reset
+          </a>
+        </div>
+
+      </form>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="row g-3 mb-4">
+
+    <div class="col-md-3">
+      <div class="stat-box">
+        <div class="text-muted">Total Feedback</div>
+        <h2 class="fw-bold text-primary">{{ total_feedback }}</h2>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- CHARTS -->
+  <div class="row g-4">
+
+    <!-- PIE -->
+    <div class="col-lg-6">
+      <div class="card glass-card h-100">
+        <div class="card-header bg-primary text-white">
+          📊 Sentiment Distribution
+        </div>
+        <div class="card-body text-center">
+          {% if pie_chart %}
+            <img src="data:image/png;base64,{{ pie_chart }}" class="img-fluid">
+          {% else %}
+            <p class="text-muted">No data available.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+    <!-- BAR -->
+    <div class="col-lg-6">
+      <div class="card glass-card h-100">
+        <div class="card-header bg-success text-white">
+          ⭐ Average Rating Analysis
+        </div>
+        <div class="card-body text-center">
+          {% if rating_chart %}
+            <img src="data:image/png;base64,{{ rating_chart }}" class="img-fluid">
+          {% else %}
+            <p class="text-muted">No data available.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- TREND -->
+  <div class="row mt-4">
+    <div class="col-12">
+      <div class="card glass-card">
+        <div class="card-header bg-dark text-white">
+          📈 Daily Sentiment Trend
+        </div>
+        <div class="card-body text-center">
+          {% if trend_chart %}
+            <img src="data:image/png;base64,{{ trend_chart }}" class="img-fluid">
+          {% else %}
+            <p class="text-muted">No trend data available.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

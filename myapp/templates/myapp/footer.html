@@ -1,0 +1,147 @@
+<style>
+
+/* 🌌 FOOTER */
+.footer {
+  background: linear-gradient(135deg, #0f172a, #1e293b);
+  color: #e2e8f0;
+  padding: 70px 0 25px;
+  margin-top: 60px;
+}
+
+/* TITLE */
+.footer h5 {
+  font-weight: 600;
+  margin-bottom: 18px;
+  color: white;
+}
+
+/* TEXT */
+.footer p {
+  font-size: 14px;
+  color: #cbd5f5;
+}
+
+/* LINKS */
+.footer a {
+  color: #cbd5f5;
+  text-decoration: none;
+  transition: 0.3s;
+}
+
+.footer a:hover {
+  color: #38bdf8;
+  padding-left: 6px;
+}
+
+/* SOCIAL */
+.social-icons a {
+  display: inline-block;
+  margin-right: 10px;
+  font-size: 18px;
+  width: 42px;
+  height: 42px;
+  line-height: 42px;
+  text-align: center;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.1);
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  background: #38bdf8;
+  color: #0f172a;
+  transform: scale(1.1);
+}
+
+/* DIVIDER */
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.1);
+  margin-top: 40px;
+  padding-top: 15px;
+  text-align: center;
+  font-size: 13px;
+  color: #94a3b8;
+}
+
+/* ANIMATION */
+.footer .col-md-3 {
+  animation: fadeUp 0.8s ease;
+}
+
+@keyframes fadeUp {
+  from {opacity:0; transform: translateY(30px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+/* MOBILE */
+@media(max-width:768px){
+  .footer {
+    text-align: center;
+  }
+  .social-icons {
+    justify-content: center;
+  }
+}
+
+</style>
+
+<footer class="footer">
+  <div class="container">
+
+    <div class="row g-4">
+
+      <!-- COMPANY -->
+      <div class="col-md-3">
+        <h5>Shree Balaji Infotech</h5>
+        <p>
+          A trusted institute focused on student growth, skill development,
+          and career success through quality education and guidance.
+        </p>
+      </div>
+
+      <!-- QUICK LINKS -->
+      <div class="col-md-3">
+        <h5>Quick Links</h5>
+        <ul class="list-unstyled">
+          <li><a href="{% url 'home' %}">Home</a></li>
+          <li><a href="{% url 'about' %}">About</a></li>
+          <li><a href="#">Courses</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- SUPPORT -->
+      <div class="col-md-3">
+        <h5>Support</h5>
+        <ul class="list-unstyled">
+          <li><a href="#">Help Center</a></li>
+          <li><a href="#">Student Support</a></li>
+          <li><a href="#">FAQs</a></li>
+          <li><a href="#">Privacy Policy</a></li>
+        </ul>
+      </div>
+
+      <!-- CONTACT -->
+      <div class="col-md-3">
+        <h5>Contact Us</h5>
+        <p class="mb-1">📍 Lucknow, Uttar Pradesh</p>
+        <p class="mb-1">📧 info@balajiinfotech.com</p>
+        <p>📞 +91 9876543210</p>
+
+        <div class="social-icons mt-3">
+          <a href="#"><i class="bi bi-facebook"></i></a>
+          <a href="#"><i class="bi bi-instagram"></i></a>
+          <a href="#"><i class="bi bi-linkedin"></i></a>
+          <a href="#"><i class="bi bi-youtube"></i></a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- COPYRIGHT -->
+    <div class="footer-bottom">
+      © 2026 Shree Balaji Infotech | All Rights Reserved
+    </div>
+
+  </div>
+</footer>
